@@ -1,0 +1,8 @@
+id: persistent-session-server
+label: 'セッションは常に残す。自前の常駐サーバがシェルと画面の状態を持ち、GUI はクライアントとしてつなぐ'
+category: 構成
+decision: |
+  - ウィンドウを閉じてもセッションが残り、次に起動したらそのまま戻ることを既定の動きにする。
+  - tmux は使わない。常駐サーバが PTY と wezterm-term の画面の状態を持ち、GUI は Unix ソケットでサーバにつなぐ。
+  - GUI を作る前に、サーバとクライアントを分ける。
+reviewWhen: 'サーバ経由の描画が性能の基準（performance-baseline-wezterm）に届かないとき、または ssh 先のセッションにもつなぎたくなったとき'

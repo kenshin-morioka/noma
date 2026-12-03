@@ -1,0 +1,8 @@
+id: reuse-wezterm-crates
+label: 'WezTerm の crate で使い回せるものは使い回し、描画は自分で書く'
+category: 構成
+decision: |
+  - PTY は portable-pty、制御シーケンスの解釈と画面の状態は wezterm-term、端末の型は termwiz を使う。
+  - crates.io に無い crate や、crates.io の版が古い crate は、WezTerm のリポジトリから git の rev を固定して取る。
+  - WezTerm の描画（wezterm-gui）はライブラリになっていないので、GPU での描画は自分で書く。
+reviewWhen: 'WezTerm の crate の更新が止まったとき、または使い回した crate で要件を満たせないとき'

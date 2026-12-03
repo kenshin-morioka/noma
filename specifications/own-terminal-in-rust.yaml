@@ -1,0 +1,8 @@
+id: own-terminal-in-rust
+label: 'WezTerm をフォークせず、ターミナルを Rust で一から作る'
+category: 構成
+decision: |
+  - WezTerm の設定を育てる運用をやめ、ターミナルアプリを自作する。WezTerm はフォークしない。
+  - 言語は Rust にする。
+  - 目指すのは、WezTerm でできていることに加えて、セッションが常に残ること、文字マスに縛られない UI、AI が操作できるブラウザペインを持つこと。
+reviewWhen: 'WezTerm のフォークや既存のアプリで、目指すことをすべて満たせると分かったとき'

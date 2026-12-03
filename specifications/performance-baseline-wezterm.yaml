@@ -1,0 +1,8 @@
+id: performance-baseline-wezterm
+label: 'WezTerm より遅くしない。描画を作る段階から WezTerm と計測で比べる'
+category: 性能
+decision: |
+  - 出力の速さは vtebench、入力の遅延は Typometer で、WezTerm と同じ条件で測る。WezTerm を下回らないことを確かめてから先へ進む。
+  - 文字マスは、GPU で文字の画像をキャッシュしてまとめて描く。汎用の UI 部品では描かない。
+  - Web 技術は装飾とブラウザペインにだけ使い、ターミナルの描画には使わない。
+reviewWhen: '比べる相手を WezTerm から変えるとき'
